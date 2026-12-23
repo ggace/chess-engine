@@ -1,1 +1,1 @@
-g++ main.cpp util/*.cpp core/*.cpp -o main.out pieces/*.cpp  && ./main.out
+g++ main.cpp util/*.cpp pieces/*.cpp core/*.cpp -o main.out  && time ./main.out

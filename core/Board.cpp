@@ -1,45 +1,76 @@
 #include "Board.hpp"
-#include "../pieces/King.hpp"
 
-void Board::initialize() { // todo
-    board[0][4] = new King(WHITE, 0,4);
-}
-Board::Board() { 
+Board::Board() {
     initialize();
 }
 
-// Move대로 board 업데이트
-// Move 실행
-void Board::move(){ // todo
+void Board::initialize() {
+    for(int rank = 0; rank < 8; rank++) {
+        for(int file = 0; file < 8; file++) {
+            board[file][rank] = nullptr;
+        }
+    }
 
-} // Move를 받자.
+    board[0][0] = new Rook( WHITE );
+    board[1][0] = new Knight( WHITE );
+    board[2][0] = new Bishop( WHITE );
+    board[3][0] = new Queen( WHITE );
+    board[4][0] = new King( WHITE );
+    board[5][0] = new Bishop( WHITE );
+    board[6][0] = new Knight( WHITE );
+    board[7][0] = new Rook( WHITE );
+    
+    board[0][7] = new Rook( BLACK );
+    board[1][7] = new Knight( BLACK );
+    board[2][7] = new Bishop( BLACK );
+    board[3][7] = new Queen( BLACK );
+    board[4][7] = new King( BLACK );
+    board[5][7] = new Bishop( BLACK );
+    board[6][7] = new Knight( BLACK );
+    board[7][7] = new Rook( BLACK );
 
-// Move 실행 취소용
-void Board::unmove(){ // todo
-
-} // Move 받자.
-
-string Board::boardToStringFen(){ // todo
-    return "";
+    for(int file = 0; file < 8; file++) {
+        board[file][1] = new Pawn( WHITE );
+    }
+    for(int file = 0; file < 8; file++) {
+        board[file][6] = new Pawn( BLACK );
+    }
 }
 
-Piece* Board::getPieceByPosition(Position position){ // todo
+Board::~Board() {
+    for(int rank = 0; rank < 8; rank++) {
+        for(int file = 0; file < 8; file++) {
+            delete board[file][rank];
+        }
+    }
+}
+
+Piece* Board::getPieceByPosition(Position position) {
     return board[position.getFile()][position.getRank()];
 }
 
-
-long long Board::getBoardPositionFrom(Turn turn) const{
-    int cur = 0;
-    long long result = 0;
-    for(int i = 0; i < 8; i++) {
-        for(int j = 0; j < 8; j++) {
-            result |= ((long long)(board[i][j] != 0 && board[i][j]->getOwner() != turn) << (cur++));
+string Board::boardToStringFen() {
+    string result = "";
+    for(int rank = 7; rank >= 0; rank--) {
+        int empty_count = 0;
+        for(int file = 0; file < 8; file++) {
+            Piece* piece = board[file][rank];
+            if(piece == nullptr) {
+                empty_count++;
+            } else {
+                if(empty_count > 0) {
+                    result += to_string(empty_count);
+                    empty_count = 0;
+                }
+                result += typeToString(piece->getType());
+            }
+        }
+        if(empty_count > 0) {
+            result += to_string(empty_count);
+        }
+        if(rank != 0) {
+            result += "/";
         }
     }
     return result;
-}
-
-// 8*8이니깐 64비트에 1, 0으로 있나 없나 표시
-long long Board::getBoardPositionOfAll() const{
-    return getBoardPositionFrom(WHITE) | getBoardPositionFrom(BLACK);
 }

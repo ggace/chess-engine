@@ -2,14 +2,23 @@
 
 #include "../util/Util.hpp"
 #include "../pieces/Piece.hpp"
+#include "../pieces/King.hpp"
+#include "../pieces/Knight.hpp"
+#include "../pieces/Bishop.hpp"
+#include "../pieces/Rook.hpp"
+#include "../pieces/Queen.hpp"
+#include "../pieces/Pawn.hpp"
+#include "../util/Position.hpp"
 
 class Board {
 private:
-    Piece* board[8][8] = {0,};
+    array<array<Piece*,8>, 8> board{};
 
-    void initialize();
+    void initialize(); // DONE
 public:
-    Board();
+    Board(); // DONE
+    
+    ~Board(); // DONE
 
     // Move대로 board 업데이트
     // Move 실행
@@ -18,13 +27,7 @@ public:
     // Move 실행 취소용
     void unmove(); // Move 받자.
 
-    string boardToStringFen();
+    string boardToStringFen(); // DONE
 
-    Piece* getPieceByPosition(Position position);
-
-    // 8*8이니깐 64비트에 1, 0으로 있나 없나 표시
-    long long getBoardPositionOfAll() const; // 모든 기물 위치
-
-    // 8*8이니깐 64비트에 1, 0으로 있나 없나 표시
-    long long getBoardPositionFrom(Turn turn) const; // turn의 반대되는놈.
+    Piece* getPieceByPosition(Position position); // DONE
 };

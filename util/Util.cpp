@@ -1,25 +1,26 @@
 #include "Util.hpp"
+#include "Position.hpp"
 
 string typeToString(Type type) {
     switch(type) {
         case KING:
-            return "King";
+            return "K";
         case QUEEN:
-            return "Queen";
+            return "Q";
         case BISHOP:
-            return "Bishop";
+            return "B";
         case KNIGHT:
-            return "Knight";
+            return "N";
         case ROOK:
-            return "Rook";
+            return "R";
         case PAWN:
-            return "Pawn";
+            return "P";
         default:
-            return "Undefined";
+            return "-";
     }
 }
-string turnToString(Turn turn) {
-    switch(turn) {
+string turnToString(Color color) {
+    switch(color) {
         case WHITE:
             return "white";
         case BLACK:
@@ -29,6 +30,8 @@ string turnToString(Turn turn) {
 
 }
 
-bool isInBoard(int row, int col) {
-    return 0<= row && row <= 7 && 0 <= col && col <= 7;
+bool isInBoard(Position position) {
+    auto file = position.getFile();
+    auto rank = position.getRank();
+    return 0<= file && file <= 7 && 0 <= rank && rank <= 7;
 }

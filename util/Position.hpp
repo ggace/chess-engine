@@ -1,6 +1,9 @@
 #pragma once
 
 #include "Util.hpp"
+#include <string>
+
+using namespace std;
 
 class Position {
 private:

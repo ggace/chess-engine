@@ -5,11 +5,14 @@
 #include <array>
 #include <utility>
 #include <string>
+#include <memory>
+
+class Position;
 
 using namespace std;
 
 // 현재의 턴 순서 or 기물의 소유자를 표시하기 위함.
-enum Turn{
+enum Color {
     WHITE, BLACK
 };
 
@@ -20,6 +23,6 @@ enum Type {
 };
 
 string typeToString(Type type);
-string turnToString(Turn turn);
+string turnToString(Color color);
 
-bool isInBoard(int row, int col);
+bool isInBoard(Position position);
