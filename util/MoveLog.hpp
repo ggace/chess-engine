@@ -16,7 +16,7 @@ public:
     bool isEnPassant;
     bool isCastling;
     bool isPromotion;
-    MoveLog(Piece* piece, Position from, Position to, Piece* captured, bool isEnPassant, bool isPromotion);
+    MoveLog(Piece* piece, Position from, Position to, unique_ptr<Piece> captured, bool isEnPassant, bool isPromotion);
 
     string toHumanReadable();
 };

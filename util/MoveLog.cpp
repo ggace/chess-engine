@@ -3,10 +3,10 @@
 MoveLog::MoveLog(Piece* piece, 
         Position from, 
         Position to, 
-        Piece* captured, 
+        unique_ptr<Piece> captured, 
         bool isEnPassant, 
         bool isPromotion
-    ) : piece(piece), from(from), to(to), captured(captured), isEnPassant(isEnPassant), isPromotion(isPromotion) {
+    ) : piece(piece), from(from), to(to), captured(move(captured)), isEnPassant(isEnPassant), isPromotion(isPromotion) {
     isCapture = captured != nullptr;
     isCastling = piece -> getType() == KING && (from.getFile() - to.getFile() == 2 || from.getFile() - to.getFile() == -2);
     
