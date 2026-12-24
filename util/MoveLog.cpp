@@ -8,12 +8,8 @@ MoveLog::MoveLog(Piece* piece,
         bool isPromotion
     ) : piece(piece), from(from), to(to), captured(captured), isEnPassant(isEnPassant), isPromotion(isPromotion) {
     isCapture = captured != nullptr;
-    if(piece -> getType() == KING) {
-        isCastling = from.getFile() - to.getFile() == 2 || from.getFile() - to.getFile() == -2;
-    }
-    else {
-        isCastling = false;
-    }
+    isCastling = piece -> getType() == KING && (from.getFile() - to.getFile() == 2 || from.getFile() - to.getFile() == -2);
+    
 }
 
 string MoveLog::toHumanReadable() {
