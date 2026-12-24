@@ -3,7 +3,7 @@
 MoveLog::MoveLog(Piece* piece, 
         Position from, 
         Position to, 
-        unique_ptr<Piece> captured, 
+        Piece* captured, 
         bool isEnPassant, 
         bool isPromotion
     ) : piece(piece), from(from), to(to), captured(move(captured)), isEnPassant(isEnPassant), isPromotion(isPromotion) {
