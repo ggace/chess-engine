@@ -17,8 +17,6 @@ private:
     void initialize(); // DONE
 public:
     Board(); // DONE
-    
-    ~Board(); // DONE
 
     // Move대로 board 업데이트
     // Move 실행

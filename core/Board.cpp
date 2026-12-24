@@ -11,42 +11,34 @@ void Board::initialize() {
         }
     }
 
-    board[0][0] = new Rook( WHITE );
-    board[1][0] = new Knight( WHITE );
-    board[2][0] = new Bishop( WHITE );
-    board[3][0] = new Queen( WHITE );
-    board[4][0] = new King( WHITE );
-    board[5][0] = new Bishop( WHITE );
-    board[6][0] = new Knight( WHITE );
-    board[7][0] = new Rook( WHITE );
-    
-    board[0][7] = new Rook( BLACK );
-    board[1][7] = new Knight( BLACK );
-    board[2][7] = new Bishop( BLACK );
-    board[3][7] = new Queen( BLACK );
-    board[4][7] = new King( BLACK );
-    board[5][7] = new Bishop( BLACK );
-    board[6][7] = new Knight( BLACK );
-    board[7][7] = new Rook( BLACK );
+    board[0][0] = make_unique<Rook>( WHITE );
+    board[1][0] = make_unique<Knight>( WHITE );
+    board[2][0] = make_unique<Bishop>( WHITE );
+    board[3][0] = make_unique<Queen>( WHITE );
+    board[4][0] = make_unique<King>( WHITE );
+    board[5][0] = make_unique<Bishop>( WHITE );
+    board[6][0] = make_unique<Knight>( WHITE );
+    board[7][0] = make_unique<Rook>( WHITE );
+    board[0][7] = make_unique<Rook>( BLACK );
+    board[1][7] = make_unique<Knight>( BLACK );
+    board[2][7] = make_unique<Bishop>( BLACK );
+    board[3][7] = make_unique<Queen>( BLACK );
+    board[4][7] = make_unique<King>( BLACK );
+    board[5][7] = make_unique<Bishop>( BLACK );
+    board[6][7] = make_unique<Knight>( BLACK );
+    board[7][7] = make_unique<Rook>( BLACK );
 
     for(int file = 0; file < 8; file++) {
-        board[file][1] = new Pawn( WHITE );
+        board[file][1] = make_unique<Pawn>( WHITE );
     }
     for(int file = 0; file < 8; file++) {
-        board[file][6] = new Pawn( BLACK );
+        board[file][6] = make_unique<Pawn>( BLACK );
     }
 }
 
-Board::~Board() {
-    for(int rank = 0; rank < 8; rank++) {
-        for(int file = 0; file < 8; file++) {
-            delete board[file][rank];
-        }
-    }
-}
 
 Piece* Board::getPieceByPosition(Position position) {
-    return board[position.getFile()][position.getRank()];
+    return board[position.getFile()][position.getRank()].get();
 }
 
 string Board::boardToStringFen() {
@@ -54,7 +46,7 @@ string Board::boardToStringFen() {
     for(int rank = 7; rank >= 0; rank--) {
         int empty_count = 0;
         for(int file = 0; file < 8; file++) {
-            Piece* piece = board[file][rank];
+            Piece* piece = board[file][rank].get();
             if(piece == nullptr) {
                 empty_count++;
             } else {

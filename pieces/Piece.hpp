@@ -7,8 +7,6 @@
 
 class Board;
 
-bool isAttackable(array<array<unique_ptr<Piece>,8>, 8> &board, Position attackPosition, Color turn);
-
 class Piece {
 protected:
     Type type;
@@ -33,3 +31,5 @@ public:
 
     string toString(); // json 형식
 };
+
+bool isAttackable(array<array<unique_ptr<Piece>,8>, 8> &board, Position attackPosition, Color turn);
