@@ -1,3 +1,5 @@
+#pragma once
+
 #include "../pieces/Piece.hpp"
 #include "Position.hpp"
 
@@ -10,7 +12,7 @@ public:
     Position from;
     Position to;
     bool isCapture;
-    Piece* captured;
+    unique_ptr<Piece> captured;
     bool isEnPassant;
     bool isCastling;
     bool isPromotion;

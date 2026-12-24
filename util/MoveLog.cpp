@@ -13,7 +13,7 @@ MoveLog::MoveLog(Piece* piece,
 }
 
 string MoveLog::toHumanReadable() {
-    if(isPromotion && piece->getType() == KING) {
+    if(isPromotion) {
         string result = "P" + from.toString();
         if(isCapture) {
             result += "x";
