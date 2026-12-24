@@ -3,11 +3,9 @@
 #include "./util/MoveLog.hpp"
 
 int main() {
-    Queen* piece = new Queen(WHITE);
-    Rook* piece2 = new Rook(WHITE);
-    auto log = MoveLog(piece, Position(0,0), Position(1,0), piece2, false, false);
+    Piece* piece = new King(WHITE);
+    auto log = MoveLog(piece, Position(4,0), Position(2,0), nullptr, false, false);
     cout << log.toHumanReadable() << "\n";
     delete piece;
-    delete piece2;
     return 0;
 }

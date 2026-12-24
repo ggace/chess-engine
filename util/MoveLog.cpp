@@ -11,6 +11,9 @@ MoveLog::MoveLog(Piece* piece,
     if(piece -> getType() == KING) {
         isCastling = from.getFile() - to.getFile() == 2 || from.getFile() - to.getFile() == -2;
     }
+    else {
+        isCastling = false;
+    }
 }
 
 string MoveLog::toHumanReadable() {
