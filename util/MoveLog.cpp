@@ -7,7 +7,7 @@ MoveLog::MoveLog(Piece* piece,
         bool isEnPassant, 
         bool isPromotion
     ) : piece(piece), from(from), to(to), captured(move(captured)), isEnPassant(isEnPassant), isPromotion(isPromotion) {
-    isCapture = captured != nullptr;
+    isCapture = this->captured != nullptr;
     isCastling = piece -> getType() == KING && (from.getFile() - to.getFile() == 2 || from.getFile() - to.getFile() == -2);
     
 }
