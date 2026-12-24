@@ -54,7 +54,11 @@ string Board::boardToStringFen() {
                     result += to_string(empty_count);
                     empty_count = 0;
                 }
-                result += typeToString(piece->getType());
+                char pieceType = typeToString(piece->getType()).c_str()[0];
+                if(piece->getOwner() == BLACK) {
+                    pieceType += 'a'-'A';
+                }
+                result += string(1,pieceType);
             }
         }
         if(empty_count > 0) {
