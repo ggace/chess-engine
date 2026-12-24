@@ -1,1 +1,1 @@
-g++ main.cpp util/*.cpp pieces/*.cpp core/*.cpp -o main.out  && time ./main.out
+g++ main.cpp util/*.cpp pieces/*.cpp core/*.cpp -o main.out -std=c++17 -g -Wall -fsanitize=address,undefined -D_GLIBCXX_ASSERTIONS && time ./main.out
