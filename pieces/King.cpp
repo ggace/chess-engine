@@ -15,7 +15,9 @@ vector<Position> King::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8> 
             if(i == 0 && j == 0) continue;
 
             auto next_position = Position(file + i, rank + j);
-            if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
+            if(isInBoard(next_position) && 
+               (board[next_position.getFile()][next_position.getRank()] == nullptr ||
+               isAttackable(board, next_position, owner))) {
                 result.push_back(next_position);
             }
         }

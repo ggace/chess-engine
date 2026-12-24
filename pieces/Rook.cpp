@@ -18,6 +18,9 @@ vector<Position> Rook::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8> 
             auto next_position = Position(file, rank + next);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                uprank = false;
             } else {
                 uprank = false;
             }
@@ -26,6 +29,9 @@ vector<Position> Rook::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8> 
             auto next_position = Position(file, rank - next);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                downrank = false;
             } else {
                 downrank = false;
             }
@@ -34,6 +40,9 @@ vector<Position> Rook::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8> 
             auto next_position = Position(file + next, rank);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                upfile = false;
             } else {        
                 upfile = false;
             }
@@ -42,6 +51,9 @@ vector<Position> Rook::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8> 
             auto next_position = Position(file - next, rank);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                downfile = false;
             } else {
                 downfile = false;
             }

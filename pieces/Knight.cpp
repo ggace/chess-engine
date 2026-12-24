@@ -16,7 +16,9 @@ vector<Position> Knight::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8
     };
     for(auto move : moves) {
         auto next_position = Position(file + move.first, rank + move.second);
-        if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
+        if(isInBoard(next_position) && 
+           (board[next_position.getFile()][next_position.getRank()] == nullptr ||
+           isAttackable(board, next_position, owner))) {
             result.push_back(next_position);
         }
     }

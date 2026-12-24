@@ -9,23 +9,29 @@ vector<Position> Pawn::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8> 
     int direction = (owner == WHITE ? 1: -1);
     int start_rank = (owner == WHITE ? 1: 6);
 
-    Position default_next_position= Position(current_position.getFile() + 0,current_position.getRank() + direction);
-    if(isInBoard(default_next_position)) {
-        result.push_back(default_next_position);
-    }
+    auto file = current_position.getFile();
+    auto rank = current_position.getRank();
 
-    //double move
-    if(current_position.getRank() == start_rank) {
-        Position double_next_position= Position(current_position.getFile() + 0,current_position.getRank() + direction*2);
-        if(isInBoard(double_next_position)) {
-            result.push_back(double_next_position);
+    Position default_next_position= Position(file + 0,rank + direction);
+    if(isInBoard(default_next_position) && 
+       board[default_next_position.getFile()][default_next_position.getRank()] == nullptr) {
+        result.push_back(default_next_position);
+
+        
+        //double move: 앞이 비어있다는 건 여기서 확정임.
+        if(rank == start_rank) {
+            Position double_next_position= Position(file + 0,rank + direction*2);
+            if(isInBoard(double_next_position) && board[double_next_position.getFile()][double_next_position.getRank()] == nullptr) {
+                result.push_back(double_next_position);
+            }
         }
     }
 
+
     // attack move
     for(auto attack_moves : array{array{1,direction}, array{-1,direction}}) {
-        Position attack_next_position= Position(current_position.getFile() + attack_moves[0], current_position.getRank() + attack_moves[1]);
-        if(isInBoard(attack_next_position) && board[attack_next_position.getFile()][attack_next_position.getRank()] != nullptr) {
+        Position attack_next_position= Position(file + attack_moves[0], rank + attack_moves[1]);
+        if(isInBoard(attack_next_position) && isAttackable(board, attack_next_position, owner)) {
             result.push_back(attack_next_position);
         }
     }

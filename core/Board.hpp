@@ -12,7 +12,7 @@
 
 class Board {
 private:
-    array<array<Piece*,8>, 8> board{};
+    array<array<unique_ptr<Piece>,8>, 8> board{};
 
     void initialize(); // DONE
 public:

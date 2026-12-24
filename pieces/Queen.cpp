@@ -14,12 +14,15 @@ vector<Position> Queen::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8>
     bool downright = true, downleft = true, upright = true, upleft = true;
     bool uprank = true, downrank = true, upfile = true, downfile = true;
     int next = 1;
-    while(downright || downleft || upright || upleft) {
+    while(downright || downleft || upright || upleft || uprank || downrank || upfile || downfile) {
 
         if(downright) {
             auto next_position = Position(file + next, rank + next);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                downright = false;
             } else {
                 downright = false;
             }
@@ -28,6 +31,9 @@ vector<Position> Queen::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8>
             auto next_position = Position(file - next, rank + next);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                downleft = false;
             } else {
                 downleft = false;
             }
@@ -36,6 +42,9 @@ vector<Position> Queen::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8>
             auto next_position = Position(file + next, rank - next);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                upright = false;
             } else {        
                 upright = false;
             }
@@ -44,6 +53,9 @@ vector<Position> Queen::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8>
             auto next_position = Position(file - next, rank - next);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                upleft = false;
             } else {
                 upleft = false;
             }
@@ -52,6 +64,9 @@ vector<Position> Queen::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8>
             auto next_position = Position(file, rank + next);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                uprank = false;
             } else {
                 uprank = false;
             }
@@ -60,6 +75,9 @@ vector<Position> Queen::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8>
             auto next_position = Position(file, rank - next);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                downrank = false;
             } else {
                 downrank = false;
             }
@@ -68,6 +86,9 @@ vector<Position> Queen::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8>
             auto next_position = Position(file + next, rank);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                upfile = false;
             } else {        
                 upfile = false;
             }
@@ -76,6 +97,9 @@ vector<Position> Queen::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8>
             auto next_position = Position(file - next, rank);
             if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                downfile = false;
             } else {
                 downfile = false;
             }

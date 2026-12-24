@@ -19,32 +19,49 @@ vector<Position> Bishop::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8
 
         if(downright) {
             auto next_position = Position(file + next, rank + next);
-            if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
+            if(isInBoard(next_position) && 
+               board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
-            } else {
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                downright = false;
+            }
+            else {
                 downright = false;
             }
         }
         if(downleft) {
             auto next_position = Position(file - next, rank + next);
-            if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
+            if(isInBoard(next_position) && 
+               board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                downleft = false;
             } else {
                 downleft = false;
             }
         }
         if(upright) {
             auto next_position = Position(file + next, rank - next);
-            if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
+            if(isInBoard(next_position) && 
+               board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                upright = false;
             } else {        
                 upright = false;
             }
         }
         if(upleft) {
             auto next_position = Position(file - next, rank - next);
-            if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
+            if(isInBoard(next_position) && 
+               board[next_position.getFile()][next_position.getRank()] == nullptr) {
                 result.push_back(next_position);
+            } else if(isAttackable(board, next_position, owner)) {
+                result.push_back(next_position);
+                upleft = false;
             } else {
                 upleft = false;
             }
