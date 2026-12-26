@@ -10,7 +10,6 @@ void Board::initialize() {
             board[file][rank] = nullptr;
         }
     }
-
     board[0][0] = make_unique<Rook>( WHITE );
     board[1][0] = make_unique<Knight>( WHITE );
     board[2][0] = make_unique<Bishop>( WHITE );
@@ -41,6 +40,10 @@ Piece* Board::getPieceByPosition(Position position) {
     return board[position.getFile()][position.getRank()].get();
 }
 
+unique_ptr<Piece> Board::movePieceByPosition(Position position) {
+    return move(board[position.getFile()][position.getRank()]);
+}
+
 string Board::boardToStringFen() {
     string result = "";
     for(int rank = 7; rank >= 0; rank--) {
@@ -64,6 +67,48 @@ string Board::boardToStringFen() {
         if(rank != 0) {
             result += "/";
         }
+    }
+    return result;
+}
+
+string Board::boardToString() {
+    string result = "";
+    for(int i = 7; i >= 0; i--) {
+        for(int j = 0; j < 8; j++) {
+            Piece* piece = getPieceByPosition(Position(j,i));
+            if(piece == nullptr){
+                result += " # ";
+                continue;
+            }
+            char type = typeToString(piece -> getType())[0];
+            result += string(" ") + string(1,piece->getOwner() == BLACK ? tolower(type) : type) + string(" ");
+        }
+        result += "\n";
+    }
+    return result;
+}
+
+void Board::movePiece(Position from, Position to) {
+    unique_ptr<Piece> piece = movePieceByPosition(from);
+    unique_ptr<Piece> captured = movePieceByPosition(to);
+    if(piece == nullptr) {
+        return;
+    }
+    
+    if(captured == nullptr) 
+        movelogs.push_back(MoveLog(piece.get(), from, to, nullptr, false, false));
+    else 
+        movelogs.push_back(MoveLog(piece.get(), from, to, move(captured), false, false));
+
+    board[to.getFile()][to.getRank()] = move(piece);
+
+}
+
+string Board::getMoveLogs() {
+    string result = "";
+    for(size_t i = 0; i < movelogs.size(); i++) {
+        if(!result.empty()) result += " -> ";
+        result += movelogs[i].toHumanReadable();
     }
     return result;
 }
