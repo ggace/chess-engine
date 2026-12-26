@@ -30,7 +30,7 @@ int main() {
     cout << to_string(board.isCheckMate(BLACK)) << "\n";
     auto legal_moves = board.getLegalMoves(BLACK);
     for(auto legal_move : legal_moves) {
-        cout << typeToString(legal_move.first) << legal_move.second.toString() << " ";
+        cout << typeToString(legal_move.type) << legal_move.from.toString() << legal_move.to.toString() << " ";
     }
     cout << "\n";
 
@@ -42,7 +42,7 @@ int main() {
     
     legal_moves = board.getLegalMoves(BLACK);
     for(auto legal_move : legal_moves) {
-        cout << typeToString(legal_move.first) << legal_move.second.toString() << " ";
+        cout << typeToString(legal_move.type) << legal_move.from.toString() << legal_move.to.toString() << " ";
     }
     cout << "\n";
 

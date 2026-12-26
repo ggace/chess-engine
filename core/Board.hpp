@@ -11,13 +11,21 @@
 #include "../pieces/Pawn.hpp"
 #include "../util/Position.hpp"
 
+struct PossibleMovement {
+    Type type;
+    Position from;
+    Position to;
+
+    PossibleMovement(Type type, Position from, Position to) : type(type), from(from), to(to) {};
+};
+
 class Board {
 private:
     array<array<unique_ptr<Piece>,8>, 8> board{};
     vector<MoveLog> movelogs;
 
     void initialize(); // DONE
-    vector<pair<Type, Position>> getPossibleMoves(Color turn);
+    vector<PossibleMovement> getPossibleMoves(Color turn);
 public:
     Board(); // DONE
 
@@ -37,10 +45,10 @@ public:
 
     string getMoveLogs();
 
-    vector<pair<Type, Position>> getLegalMoves(Color turn);
+    vector<PossibleMovement> getLegalMoves(Color turn);
 
     bool isChecked(Color turn);
-    bool isMoveAndChecked(Color turn, Position position);
+    bool isMoveAndChecked(Color turn, PossibleMovement position);
     bool isCheckMate(Color turn);
 
 };

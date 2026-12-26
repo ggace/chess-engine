@@ -129,8 +129,8 @@ void Board::unmovePiece() {
     movelogs.pop_back();
 }
 
-vector<pair<Type, Position>> Board::getPossibleMoves(Color turn) {
-    vector<pair<Type, Position>> positions;
+vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
+    vector<PossibleMovement> positions;
     for(int i = 0; i < 8; i++) {
         for(int j = 0;j < 8; j++) {
             Position cur_position = Position(j,i);
@@ -139,7 +139,7 @@ vector<pair<Type, Position>> Board::getPossibleMoves(Color turn) {
 
             vector<Position> cur_piece_legal_moves = piece->getPossibleMovement(board, cur_position);
             for(auto legal_move : cur_piece_legal_moves) {
-                positions.push_back(make_pair(piece->getType(), legal_move));
+                positions.push_back(PossibleMovement(piece->getType(), cur_position, legal_move));
             }
         }
     }
@@ -148,10 +148,10 @@ vector<pair<Type, Position>> Board::getPossibleMoves(Color turn) {
 }
 
 bool Board::isChecked(Color turn) {
-    vector<pair<Type, Position>> legal_moves = getPossibleMoves(turn == WHITE ? BLACK : WHITE);
+    vector<PossibleMovement> legal_moves = getPossibleMoves(turn == WHITE ? BLACK : WHITE);
 
     for(auto legal_move : legal_moves) {
-        Position next_position = legal_move.second;
+        Position next_position = legal_move.to;
         Piece* target = getPieceByPosition(next_position);
         if(target != nullptr && target->getType() == KING && target->getOwner() == turn) {
             return true;
@@ -160,55 +160,26 @@ bool Board::isChecked(Color turn) {
     return false;
 }
 
-bool Board::isMoveAndChecked(Color turn, Position position) {
-    vector<pair<Type, Position>> legal_moves = getPossibleMoves(turn == WHITE ? BLACK : WHITE);
-
-    for(auto legal_move : legal_moves) {
-        Position next_position = legal_move.second;
-        if(next_position.getFile() == position.getFile() && next_position.getRank() && position.getRank()) {
-            return true;
-        }
-    }
-    return false;
+bool Board::isMoveAndChecked(Color turn, PossibleMovement possible_move) {
+    movePiece(possible_move.from, possible_move.to);
+    bool result = isChecked(turn);
+    unmovePiece();
+    return result;
 }
 
-vector<pair<Type, Position>> Board::getLegalMoves(Color turn) {
-    if(!isChecked(turn)) return getPossibleMoves(turn);
-
-    vector<pair<Type, Position>> result;
-    for(int i = 0;i < 8; i++) {
-        for(int j = 0; j < 8; j++) {
-            Position position = Position(j,i);
-            Piece* piece = getPieceByPosition(position);
-            if(piece != nullptr && piece->getType() == KING && piece->getOwner() == turn) {
-                auto cur_piece_legal_moves= piece->getPossibleMovement(board, position);
-                for(auto legal_move : cur_piece_legal_moves) {
-                    if(!isMoveAndChecked(turn, legal_move)) result.push_back(make_pair(piece->getType(), legal_move));
-                }
-            }
-        }
+vector<PossibleMovement> Board::getLegalMoves(Color turn) {
+    vector<PossibleMovement> possible_moves = getPossibleMoves(turn);
+    if(!isChecked(turn)) return possible_moves;
+    
+    vector<PossibleMovement> result;
+    for(auto possible_move : possible_moves) {
+        if(!isMoveAndChecked(turn, possible_move)) result.push_back(possible_move);
     }
-   
+
     return result;
 }
 
 bool Board::isCheckMate(Color turn) {
-    if(!isChecked(turn)) return false;
-
-    vector<pair<Type, Position>> result;
-    for(int i = 0;i < 8; i++) {
-        for(int j = 0; j < 8; j++) {
-            Position position = Position(j,i);
-            Piece* piece = getPieceByPosition(position);
-            if(piece != nullptr && piece->getType() == KING && piece->getOwner() == turn) {
-                auto cur_piece_legal_moves= piece->getPossibleMovement(board, position);
-                for(auto legal_move : cur_piece_legal_moves) {
-                    if(!isMoveAndChecked(turn, legal_move)) result.push_back(make_pair(piece->getType(), legal_move));
-                }
-            }
-        }
-    }
-   
-    return result.empty();
+    return getLegalMoves(turn).empty();
 }
 
