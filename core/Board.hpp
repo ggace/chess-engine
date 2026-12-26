@@ -17,6 +17,7 @@ private:
     vector<MoveLog> movelogs;
 
     void initialize(); // DONE
+    vector<pair<Type, Position>> getPossibleMoves(Color turn);
 public:
     Board(); // DONE
 
@@ -35,4 +36,11 @@ public:
     unique_ptr<Piece> movePieceByPosition(Position position); // DONE
 
     string getMoveLogs();
+
+    vector<pair<Type, Position>> getLegalMoves(Color turn);
+
+    bool isChecked(Color turn);
+    bool isMoveAndChecked(Color turn, Position position);
+    bool isCheckMate(Color turn);
+
 };

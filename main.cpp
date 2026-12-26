@@ -19,16 +19,32 @@ int main() {
 
     board.movePiece(Position(4,1), Position(4,3));
     board.movePiece(Position(4,6), Position(4,4));
-    board.movePiece(Position(6,0), Position(5,2));
+    board.movePiece(Position(5,0), Position(2,3));
     board.movePiece(Position(1,7), Position(2,5));
+    board.movePiece(Position(3,0), Position(7,4));
+    board.movePiece(Position(6,7), Position(5,5));
 
     cout << board.getMoveLogs() <<"\n";
     cout << board.boardToString() << "\n";
+    cout << to_string(board.isChecked(BLACK)) << "\n";
+    cout << to_string(board.isCheckMate(BLACK)) << "\n";
+    auto legal_moves = board.getLegalMoves(BLACK);
+    for(auto legal_move : legal_moves) {
+        cout << typeToString(legal_move.first) << legal_move.second.toString() << " ";
+    }
+    cout << "\n";
 
-    board.unmovePiece();
-
+    board.movePiece(Position(7,4), Position(5, 6));
     cout << board.getMoveLogs() <<"\n";
     cout << board.boardToString() << "\n";
+    cout << to_string(board.isChecked(BLACK)) << "\n";
+    cout << to_string(board.isCheckMate(BLACK)) << "\n";
+    
+    legal_moves = board.getLegalMoves(BLACK);
+    for(auto legal_move : legal_moves) {
+        cout << typeToString(legal_move.first) << legal_move.second.toString() << " ";
+    }
+    cout << "\n";
 
     return 0;
 }
