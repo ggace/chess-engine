@@ -112,3 +112,15 @@ string Board::getMoveLogs() {
     }
     return result;
 }
+
+void Board::unmovePiece() {
+    Position from = movelogs.back().from;
+    Position to   = movelogs.back().to;
+    unique_ptr<Piece> capture = move(movelogs.back().captured);
+    unique_ptr<Piece> piece   = movePieceByPosition(to);
+
+    board[to.getFile()][to.getRank()] = move(capture);
+    board[from.getFile()][from.getRank()] = move(piece);
+
+    movelogs.pop_back();
+}

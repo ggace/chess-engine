@@ -6,6 +6,8 @@
 
 class MoveLog {
 private:
+
+public:
     Piece* piece;
     Position from;
     Position to;
@@ -14,9 +16,9 @@ private:
     bool isEnPassant;
     bool isCastling;
     bool isPromotion;
-
-public:
     MoveLog(Piece* piece, Position from, Position to, unique_ptr<Piece> captured, bool isEnPassant, bool isPromotion);
 
     string toHumanReadable();
+
+    
 };

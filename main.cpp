@@ -23,6 +23,12 @@ int main() {
     board.movePiece(Position(1,7), Position(2,5));
 
     cout << board.getMoveLogs() <<"\n";
+    cout << board.boardToString() << "\n";
+
+    board.unmovePiece();
+
+    cout << board.getMoveLogs() <<"\n";
+    cout << board.boardToString() << "\n";
 
     return 0;
 }

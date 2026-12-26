@@ -22,10 +22,10 @@ public:
 
     // Move대로 board 업데이트
     // Move 실행
-    void movePiece(Position from, Position to); // Move를 받자.
+    void movePiece(Position from, Position to);
 
     // Move 실행 취소용
-    void unmovePiece(); // Move 받자.
+    void unmovePiece();
 
     string boardToStringFen(); // DONE
     string boardToString(); // DONE
