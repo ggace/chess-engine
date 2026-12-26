@@ -169,7 +169,6 @@ bool Board::isMoveAndChecked(Color turn, PossibleMovement possible_move) {
 
 vector<PossibleMovement> Board::getLegalMoves(Color turn) {
     vector<PossibleMovement> possible_moves = getPossibleMoves(turn);
-    if(!isChecked(turn)) return possible_moves;
     
     vector<PossibleMovement> result;
     for(auto possible_move : possible_moves) {
@@ -180,6 +179,5 @@ vector<PossibleMovement> Board::getLegalMoves(Color turn) {
 }
 
 bool Board::isCheckMate(Color turn) {
-    return getLegalMoves(turn).empty();
+    return isChecked(turn) && getLegalMoves(turn).empty();
 }
-

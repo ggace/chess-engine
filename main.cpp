@@ -6,6 +6,17 @@
 #include <thread>
 #include <chrono>
 
+long perft(Board &board, int depth, Color turn) {
+    if(depth == 0) return 1;
+    long count = 0;
+    for(auto m : board.getLegalMoves(turn)) {
+        board.movePiece(m.from, m.to);
+        count += perft(board, depth - 1, turn == WHITE ? BLACK : WHITE);
+        board.unmovePiece();
+    }
+    return count;
+}
+
 void waitAndClear() {
     cout.flush();
 
