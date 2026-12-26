@@ -90,6 +90,7 @@ string Board::boardToString() {
 
 void Board::movePiece(Position from, Position to) {
     unique_ptr<Piece> piece = movePieceByPosition(from);
+    if(piece == nullptr) return;
     unique_ptr<Piece> captured = movePieceByPosition(to);
     if(piece == nullptr) {
         return;
@@ -114,6 +115,7 @@ string Board::getMoveLogs() {
 }
 
 void Board::unmovePiece() {
+    if(movelogs.empty()) return;
     Position from = movelogs.back().from;
     Position to   = movelogs.back().to;
     unique_ptr<Piece> capture = move(movelogs.back().captured);
