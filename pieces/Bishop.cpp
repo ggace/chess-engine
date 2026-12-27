@@ -1,7 +1,5 @@
 #include "Bishop.hpp"
 
-
-
 Bishop::Bishop(Color owner) : Piece(owner) {
     type = BISHOP;
 }
@@ -12,62 +10,26 @@ vector<Position> Bishop::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8
     int rank = current_position.getRank();
     int file = current_position.getFile();
 
-    
-    bool downright = true, downleft = true, upright = true, upleft = true;
     int next = 1;
-    while(downright || downleft || upright || upleft) {
-
-        if(downright) {
-            auto next_position = Position(file + next, rank + next);
-            if(isInBoard(next_position) && 
-               board[next_position.getFile()][next_position.getRank()] == nullptr) {
-                result.push_back(next_position);
-            } else if(isAttackable(board, next_position, owner)) {
-                result.push_back(next_position);
-                downright = false;
-            }
-            else {
-                downright = false;
-            }
-        }
-        if(downleft) {
-            auto next_position = Position(file - next, rank + next);
-            if(isInBoard(next_position) && 
-               board[next_position.getFile()][next_position.getRank()] == nullptr) {
-                result.push_back(next_position);
-            } else if(isAttackable(board, next_position, owner)) {
-                result.push_back(next_position);
-                downleft = false;
-            } else {
-                downleft = false;
+    vector<array<int, 2>> directions = {
+        { 1, 1},
+        { 1,-1}
+    };
+    for(auto [dfile, drank] : directions) {
+        for(int way : {1,-1}) {
+            for(int dt = 1; ; dt++) {
+                auto next_position = Position(file + dfile*dt*way, rank + drank*dt*way);
+                if(isInBoard(next_position) && board[next_position.getFile()][next_position.getRank()] == nullptr) {
+                    result.push_back(next_position);
+                    continue;
+                }
+                else if(isAttackable(board, next_position, owner)) {
+                    result.push_back(next_position);
+                    break;
+                }
+                break;
             }
         }
-        if(upright) {
-            auto next_position = Position(file + next, rank - next);
-            if(isInBoard(next_position) && 
-               board[next_position.getFile()][next_position.getRank()] == nullptr) {
-                result.push_back(next_position);
-            } else if(isAttackable(board, next_position, owner)) {
-                result.push_back(next_position);
-                upright = false;
-            } else {        
-                upright = false;
-            }
-        }
-        if(upleft) {
-            auto next_position = Position(file - next, rank - next);
-            if(isInBoard(next_position) && 
-               board[next_position.getFile()][next_position.getRank()] == nullptr) {
-                result.push_back(next_position);
-            } else if(isAttackable(board, next_position, owner)) {
-                result.push_back(next_position);
-                upleft = false;
-            } else {
-                upleft = false;
-            }
-        }
-
-        next++;
     }
     
     return result;

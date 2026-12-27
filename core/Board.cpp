@@ -27,12 +27,12 @@ void Board::initialize() {
     board[6][7] = make_unique<Knight>( BLACK );
     board[7][7] = make_unique<Rook>( BLACK );
 
-    for(int file = 0; file < 8; file++) {
-        board[file][1] = make_unique<Pawn>( WHITE );
-    }
-    for(int file = 0; file < 8; file++) {
-        board[file][6] = make_unique<Pawn>( BLACK );
-    }
+    // for(int file = 0; file < 8; file++) {
+    //     board[file][1] = make_unique<Pawn>( WHITE );
+    // }
+    // for(int file = 0; file < 8; file++) {
+    //     board[file][6] = make_unique<Pawn>( BLACK );
+    // }
 }
 
 
