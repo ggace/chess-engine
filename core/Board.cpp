@@ -97,6 +97,7 @@ void Board::movePiece(Position from, Position to) {
     if(piece == nullptr) {
         return;
     }
+    piece.get()->increaseCount();
     
     if(captured == nullptr) 
         movelogs.push_back(MoveLog(piece.get(), from, to, nullptr, false, false));
@@ -122,6 +123,7 @@ void Board::unmovePiece() {
     Position to   = movelogs.back().to;
     unique_ptr<Piece> capture = move(movelogs.back().captured);
     unique_ptr<Piece> piece   = movePieceByPosition(to);
+    piece.get()->decreaseCount();
 
     board[to.getFile()][to.getRank()] = move(capture);
     board[from.getFile()][from.getRank()] = move(piece);
@@ -155,7 +157,7 @@ bool Board::isAttacked(Color opposite, Position position) {
         { 1, 2},{ 2, 1},
         { 2,-1},{ 1,-2},
         {-1,-2},{-2,-1},
-        {-2, 1},{-2, 2}
+        {-2, 1},{-1, 2}
     };
     vector<array<int, 2>> bishop_direction = {
         { 1, 1},{ 1,-1},{-1,-1},{-1, 1}
@@ -202,7 +204,7 @@ bool Board::isAttacked(Color opposite, Position position) {
             else break;
         }
     }
-    int pawn_way = opposite == WHITE ? 1 : -1;
+    int pawn_way = opposite == WHITE ? -1 : 1;
     for(int dfile : {1,-1}) {
         Position attack_position = Position(file + dfile, rank + pawn_way);
         if(!isInBoard(attack_position)) continue;
@@ -212,6 +214,17 @@ bool Board::isAttacked(Color opposite, Position position) {
         Color owner = piece->getOwner();
         if(type == PAWN && owner == opposite) return true;
     }
+    for(int i = -1; i <= 1; i++) {
+        for(int j = -1; j <= 1; j++) {
+            if(i == 0 && j == 0) continue;
+            Position attack_position = Position(file + i, rank + j);
+            if(!isInBoard(attack_position)) continue;
+            Piece* piece = getPieceByPosition(attack_position);
+            if(piece == nullptr) continue;
+            if(piece->getType() == KING && piece->getOwner() == opposite) return true;
+        }
+    }
+
     return false;
 }
 

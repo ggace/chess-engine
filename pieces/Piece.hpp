@@ -11,9 +11,13 @@ class Piece {
 protected:
     Type type;
     Color owner;
+    long long int count;
 public:
-    Piece();
     Piece(Color owner);
+
+    void increaseCount();
+    void decreaseCount();
+    long long int getCount();
 
     virtual ~Piece() = default;
 

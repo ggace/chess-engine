@@ -31,7 +31,7 @@ long perft(Board &board, int depth, Color turn) {
 int main() {
     Board board = Board();
 
-    // cout << perft(board, 4, WHITE) << "\n";
+    // cout << perft(board, 5, WHITE) << "\n";
     
 
     board.movePiece(Position(4,1), Position(4,3));
@@ -62,6 +62,14 @@ int main() {
         cout << typeToString(legal_move.type) << legal_move.from.toString() << legal_move.to.toString() << " ";
     }
     cout << "\n";
+
+    for(int i = 0; i < 8; i++) {
+        for(int j = 0; j < 8; j++) {
+            Piece* piece = board.getPieceByPosition(Position(i,j));
+            if(piece == nullptr) continue;
+            cout << "(" << i << "," << j << ") : " << piece->toString() << "\n";
+        }
+    }
 
     return 0;
 }

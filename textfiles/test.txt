@@ -7,3 +7,36 @@
 2  P  P  P  P  #  P  P  P 
 1  R  N  B  #  K  #  N  R 
    a  b  c  d  e  f  g  h
+
+1
+1
+(2,3) : {
+        'type': 'B',
+        'owner': 'white', 
+        'count': '1', 
+}
+(2,5) : {
+        'type': 'N',
+        'owner': 'black', 
+        'count': '1', 
+}
+(4,3) : {
+        'type': 'P',
+        'owner': 'white', 
+        'count': '1', 
+}
+(4,4) : {
+        'type': 'P',
+        'owner': 'black', 
+        'count': '1', 
+}
+(5,5) : {
+        'type': 'N',
+        'owner': 'black', 
+        'count': '1', 
+}
+(5,6) : {
+        'type': 'Q',
+        'owner': 'white', 
+        'count': '2', 
+}
