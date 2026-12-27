@@ -48,7 +48,8 @@ public:
     vector<PossibleMovement> getLegalMoves(Color turn);
 
     bool isChecked(Color turn);
-    bool isMoveAndChecked(Color turn, PossibleMovement position);
+    bool isAttacked(Color turn, Position position);
+    bool isMoveAndChecked(Color opposite, PossibleMovement position);
     bool isCheckMate(Color turn);
 
 };

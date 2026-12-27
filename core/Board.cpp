@@ -27,12 +27,12 @@ void Board::initialize() {
     board[6][7] = make_unique<Knight>( BLACK );
     board[7][7] = make_unique<Rook>( BLACK );
 
-    // for(int file = 0; file < 8; file++) {
-    //     board[file][1] = make_unique<Pawn>( WHITE );
-    // }
-    // for(int file = 0; file < 8; file++) {
-    //     board[file][6] = make_unique<Pawn>( BLACK );
-    // }
+    for(int file = 0; file < 8; file++) {
+        board[file][1] = make_unique<Pawn>( WHITE );
+    }
+    for(int file = 0; file < 8; file++) {
+        board[file][6] = make_unique<Pawn>( BLACK );
+    }
 }
 
 
@@ -147,14 +147,84 @@ vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
     return positions;
 }
 
-bool Board::isChecked(Color turn) {
-    vector<PossibleMovement> legal_moves = getPossibleMoves(turn == WHITE ? BLACK : WHITE);
+bool Board::isAttacked(Color opposite, Position position) {
+    int file = position.getFile();
+    int rank = position.getRank();
 
-    for(auto legal_move : legal_moves) {
-        Position next_position = legal_move.to;
-        Piece* target = getPieceByPosition(next_position);
-        if(target != nullptr && target->getType() == KING && target->getOwner() == turn) {
-            return true;
+    vector<array<int, 2>> knight_direction = {
+        { 1, 2},{ 2, 1},
+        { 2,-1},{ 1,-2},
+        {-1,-2},{-2,-1},
+        {-2, 1},{-2, 2}
+    };
+    vector<array<int, 2>> bishop_direction = {
+        { 1, 1},{ 1,-1},{-1,-1},{-1, 1}
+    };
+    vector<array<int, 2>> rook_direction = {
+        { 1, 0},{ 0, 1},{-1, 0},{ 0,-1}
+    };
+    
+    for(auto [dfile, drank] : knight_direction) {
+        Position attack_position = Position(file+dfile, rank+drank);
+        if(!isInBoard(attack_position)) continue;
+
+        Piece* piece = getPieceByPosition(attack_position);
+        if(piece == nullptr) continue;
+        if(piece->getType() == KNIGHT && piece->getOwner() == opposite) return true;
+    }
+    
+    for(auto [dfile, drank] : bishop_direction) {
+        for(int dt = 1; ; dt++) {
+            Position attack_position = Position(file + dfile*dt, rank + drank*dt);
+            if(!isInBoard(attack_position)) break;
+
+            Piece* piece = getPieceByPosition(attack_position);
+            if(piece == nullptr) continue;
+
+            Type type = piece->getType();
+            Color owner = piece->getOwner();
+            if(owner == opposite && (type == BISHOP || type == QUEEN)) return true;
+            else break;
+        }
+    }
+    
+    for(auto [dfile, drank] : rook_direction) {
+        for(int dt = 1; ; dt++) {
+            Position attack_position = Position(file + dfile*dt, rank + drank*dt);
+            if(!isInBoard(attack_position)) break;
+
+            Piece* piece = getPieceByPosition(attack_position);
+            if(piece == nullptr) continue;
+
+            Type type = piece->getType();
+            Color owner = piece->getOwner();
+            if(owner == opposite && (type == ROOK || type == QUEEN)) return true;
+            else break;
+        }
+    }
+    int pawn_way = opposite == WHITE ? 1 : -1;
+    for(int dfile : {1,-1}) {
+        Position attack_position = Position(file + dfile, rank + pawn_way);
+        if(!isInBoard(attack_position)) continue;
+        Piece* piece = getPieceByPosition(attack_position);
+        if(piece == nullptr) continue;
+        Type type = piece->getType();
+        Color owner = piece->getOwner();
+        if(type == PAWN && owner == opposite) return true;
+    }
+    return false;
+}
+
+bool Board::isChecked(Color turn) {
+    for(int i = 0; i < 8; i++) {
+        for(int j = 0; j < 8; j++) {
+            Position position = Position(i,j);
+            Piece* piece = getPieceByPosition(position);
+            if(piece == nullptr) continue;
+            if(piece->getOwner() == turn && piece->getType() == KING) {
+                Color opposite = turn == WHITE ? BLACK:WHITE;
+                return isAttacked(opposite, position);
+            }
         }
     }
     return false;

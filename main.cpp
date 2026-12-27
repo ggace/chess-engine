@@ -6,13 +6,13 @@
 #include <thread>
 #include <chrono>
 
-void waitAndClear() {
-    cout.flush();
+// void waitAndClear() {
+//     cout.flush();
 
-    this_thread::sleep_for(chrono::milliseconds(5));
+//     this_thread::sleep_for(chrono::milliseconds(5));
 
-    system("clear");
-}
+//     system("clear");
+// }
 long perft(Board &board, int depth, Color turn) {
     if(depth == 0) return 1;
     long count = 0;
@@ -34,12 +34,12 @@ int main() {
     // cout << perft(board, 4, WHITE) << "\n";
     
 
-    // board.movePiece(Position(4,1), Position(4,3));
-    // board.movePiece(Position(4,6), Position(4,4));
-    // board.movePiece(Position(5,0), Position(2,3));
-    // board.movePiece(Position(1,7), Position(2,5));
-    // board.movePiece(Position(3,0), Position(7,4));
-    // board.movePiece(Position(6,7), Position(5,5));
+    board.movePiece(Position(4,1), Position(4,3));
+    board.movePiece(Position(4,6), Position(4,4));
+    board.movePiece(Position(5,0), Position(2,3));
+    board.movePiece(Position(1,7), Position(2,5));
+    board.movePiece(Position(3,0), Position(7,4));
+    board.movePiece(Position(6,7), Position(5,5));
 
     cout << board.getMoveLogs() <<"\n";
     cout << board.boardToString() << "\n";
@@ -51,17 +51,17 @@ int main() {
     }
     cout << "\n";
 
-    // board.movePiece(Position(7,4), Position(5, 6));
-    // cout << board.getMoveLogs() <<"\n";
-    // cout << board.boardToString() << "\n";
-    // cout << to_string(board.isChecked(BLACK)) << "\n";
-    // cout << to_string(board.isCheckMate(BLACK)) << "\n";
+    board.movePiece(Position(7,4), Position(5, 6));
+    cout << board.getMoveLogs() <<"\n";
+    cout << board.boardToString() << "\n";
+    cout << to_string(board.isChecked(BLACK)) << "\n";
+    cout << to_string(board.isCheckMate(BLACK)) << "\n";
     
-    // legal_moves = board.getLegalMoves(BLACK);
-    // for(auto legal_move : legal_moves) {
-    //     cout << typeToString(legal_move.type) << legal_move.from.toString() << legal_move.to.toString() << " ";
-    // }
-    // cout << "\n";
+    legal_moves = board.getLegalMoves(BLACK);
+    for(auto legal_move : legal_moves) {
+        cout << typeToString(legal_move.type) << legal_move.from.toString() << legal_move.to.toString() << " ";
+    }
+    cout << "\n";
 
     return 0;
 }
