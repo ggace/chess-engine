@@ -123,10 +123,26 @@ string Board::toStringMoveLogs() {
 
 void Board::unmovePiece() {
     if(movelogs.empty()) return;
+    
     Position from = movelogs.back().from;
     Position to   = movelogs.back().to;
-    unique_ptr<Piece> capture = move(movelogs.back().captured);
     unique_ptr<Piece> piece   = movePieceByPosition(to);
+
+    if(movelogs.back().isCastling) {
+        board[from.getFile()][from.getRank()] = move(piece);
+        if(to.getFile() - from.getFile() == 2) {
+            unique_ptr<Piece> rook = movePieceByPosition(Position(5,from.getRank()));
+            board[7][from.getRank()] = move(rook);
+        }
+        else {
+            unique_ptr<Piece> rook = movePieceByPosition(Position(3,from.getRank()));
+            board[0][from.getRank()] = move(rook);
+        }
+        return;
+    }
+
+    unique_ptr<Piece> capture = move(movelogs.back().captured);
+    
     piece.get()->decreaseCount();
 
     board[to.getFile()][to.getRank()] = move(capture);
@@ -325,11 +341,15 @@ void Board::doCastling(Color turn, Side side) {
         unique_ptr<Piece> rook;
         if(side == KING_SIDE) {
             rook = movePieceByPosition(Position(7,king_rank));
+            movelogs.push_back(MoveLog(king.get(), Position(4,king_rank), Position(6,king_rank), nullptr, false, false));
+
             board[6][king_rank] = move(king);
             board[5][king_rank] = move(rook);
         }
         else {
             rook = movePieceByPosition(Position(0,king_rank));
+            movelogs.push_back(MoveLog(king.get(), Position(4,king_rank), Position(2,king_rank), nullptr, false, false));
+
             board[2][king_rank] = move(king);
             board[3][king_rank] = move(rook);
         }
