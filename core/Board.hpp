@@ -16,8 +16,9 @@ struct PossibleMovement {
     Position from;
     Position to;
     bool isCastle;
+    bool isEnpassant;
 
-    PossibleMovement(Type type, Position from, Position to, bool isCastle) : type(type), from(from), to(to), isCastle(isCastle) {};
+    PossibleMovement(Type type, Position from, Position to, bool isCastle, bool isEnpassant) : type(type), from(from), to(to), isCastle(isCastle), isEnpassant(isEnpassant) {};
 };
 
 enum Side {
@@ -34,10 +35,11 @@ private:
 public:
     Board(); // DONE
 
-    void movePiece(Position from, Position to);
+    void movePiece(PossibleMovement possibleMovement);
     void unmovePiece();
     bool isCastlable(Color turn, Side side);
     void doCastling(Color turn, Side side);
+    void doEnpassant(Position from, Position to);
 
     string boardToStringFen(); // DONE
     string boardToString(); // DONE

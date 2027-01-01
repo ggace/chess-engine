@@ -13,6 +13,9 @@ MoveLog::MoveLog(Piece* piece,
 }
 
 string MoveLog::toHumanReadable() {
+    if(isEnPassant) {
+        return "P" + from.toString() + "x" + to.toString() + " e.p.";
+    }
     if(isPromotion) {
         string result = "P" + from.toString();
         if(isCapture) {

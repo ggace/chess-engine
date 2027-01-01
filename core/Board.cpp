@@ -35,7 +35,6 @@ void Board::initialize() {
     }
 }
 
-
 Piece* Board::getPieceByPosition(Position position) {
     return board[position.getFile()][position.getRank()].get();
 }
@@ -90,7 +89,20 @@ string Board::boardToString() {
     return result;
 }
 
-void Board::movePiece(Position from, Position to) {
+void Board::movePiece(PossibleMovement possibleMovement) {
+    Position from = possibleMovement.from;
+    Position to   = possibleMovement.to;
+
+    if(possibleMovement.isCastle) {
+        Piece* king = getPieceByPosition(from);
+        doCastling(king->getOwner(), (to.getFile() - from.getFile()) == 2 ? KING_SIDE: QUEEN_SIDE);
+        return; 
+    }
+    if(possibleMovement.isEnpassant) {
+        doEnpassant(possibleMovement.from, possibleMovement.to);
+        return;
+    }
+
     unique_ptr<Piece> piece = movePieceByPosition(from);
     if(piece == nullptr) return;
     unique_ptr<Piece> captured = movePieceByPosition(to);
@@ -117,10 +129,6 @@ string Board::toStringMoveLogs() {
     return result;
 }
 
-// vector<MoveLog> Board::getMoveLogs() {
-//     return movelogs;
-// }
-
 void Board::unmovePiece() {
     if(movelogs.empty()) return;
     
@@ -139,6 +147,15 @@ void Board::unmovePiece() {
             unique_ptr<Piece> rook = movePieceByPosition(Position(3,from.getRank()));
             board[0][from.getRank()] = move(rook);
         }
+        
+        movelogs.pop_back();
+        return;
+    }
+    if(movelogs.back().isEnPassant) {
+        piece.get()->decreaseCount();
+        board[from.getFile()][from.getRank()] = move(piece);
+        
+        board[to.getFile()][from.getRank()] = move(movelogs.back().captured);
         
         movelogs.pop_back();
         return;
@@ -165,7 +182,7 @@ vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
 
             vector<Position> cur_piece_legal_moves = piece->getPossibleMovement(board, cur_position);
             for(auto legal_move : cur_piece_legal_moves) {
-                positions.push_back(PossibleMovement(piece->getType(), cur_position, legal_move, false));
+                positions.push_back(PossibleMovement(piece->getType(), cur_position, legal_move, false, false));
             }
         }
     }
@@ -173,14 +190,15 @@ vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
     // castling
     int king_rank = turn == WHITE ? 0 : 7;
     if(isCastlable(turn, KING_SIDE)) {
-        positions.push_back(PossibleMovement(KING, Position(4,king_rank), Position(6,king_rank), true));
+        positions.push_back(PossibleMovement(KING, Position(4,king_rank), Position(6,king_rank), true, false));
     }
     if(isCastlable(turn, QUEEN_SIDE)) {
-        positions.push_back(PossibleMovement(KING, Position(4,king_rank), Position(2,king_rank), true));
+        positions.push_back(PossibleMovement(KING, Position(4,king_rank), Position(2,king_rank), true, false));
     }
 
     // enpassant
-    if(movelogs.back().piece->getType() == PAWN && 
+    if(!movelogs.empty() &&
+        movelogs.back().piece->getType() == PAWN && 
         (
             movelogs.back().to.getRank() - movelogs.back().from.getRank() == 2 ||
             movelogs.back().to.getRank() - movelogs.back().from.getRank() == -2
@@ -198,16 +216,16 @@ vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
         if(isInBoard(leftPosition) && 
             leftPiece != nullptr &&
             leftPiece->getType() == PAWN &&  
-            leftPiece->getOwner() != turn
+            leftPiece->getOwner() == turn
         ) {
-            positions.push_back(PossibleMovement(PAWN, leftPosition, Position(lastPawnPosition.getFile(), lastPawnPosition.getRank() + direction), false));
+            positions.push_back(PossibleMovement(PAWN, leftPosition, Position(lastPawnPosition.getFile(), lastPawnPosition.getRank() + direction), false, true));
         }
         if(isInBoard(rightPosition) && 
             rightPiece != nullptr &&
             rightPiece->getType() == PAWN &&  
-            rightPiece->getOwner() != turn
+            rightPiece->getOwner() == turn
         ) {
-            positions.push_back(PossibleMovement(PAWN, rightPosition, Position(lastPawnPosition.getFile(), lastPawnPosition.getRank() + direction), false));
+            positions.push_back(PossibleMovement(PAWN, rightPosition, Position(lastPawnPosition.getFile(), lastPawnPosition.getRank() + direction), false, true));
         }
     }
 
@@ -309,8 +327,7 @@ bool Board::isChecked(Color turn) {
 }
 
 bool Board::isMoveAndChecked(Color turn, PossibleMovement possible_move) {
-    if(possible_move.isCastle) doCastling(turn, (possible_move.to.getFile() - possible_move.from.getFile()) == 2 ? KING_SIDE: QUEEN_SIDE);
-    else movePiece(possible_move.from, possible_move.to);
+    movePiece(possible_move);
     bool result = isChecked(turn);
     unmovePiece();
     return result;
@@ -395,4 +412,13 @@ void Board::doCastling(Color turn, Side side) {
 
         
     }
+}
+
+void Board::doEnpassant(Position from, Position to) {
+    unique_ptr<Piece> attackPawn = movePieceByPosition(from);
+    unique_ptr<Piece> capturePawn = movePieceByPosition(Position(to.getFile(), from.getRank()));
+
+    movelogs.push_back(MoveLog(attackPawn.get(), from, to, move(capturePawn), true, false));
+
+    board[to.getFile()][to.getRank()] = move(attackPawn);
 }
