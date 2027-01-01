@@ -1,12 +1,12 @@
-8  r  #  b  q  k  b  #  r 
-7  p  p  p  p  #  Q  p  p 
-6  #  #  n  #  #  n  #  # 
-5  #  #  #  #  p  #  #  # 
-4  #  #  B  #  P  #  #  # 
-3  #  #  #  #  #  #  #  # 
-2  P  P  P  P  #  P  P  P 
-1  R  N  B  #  K  #  N  R 
-   a  b  c  d  e  f  g  h
+7  r  #  #  q  k  b  n  r 
+6  #  b  p  p  #  p  p  p 
+5  p  #  n  #  #  #  #  # 
+4  #  p  #  #  p  #  #  # 
+3  #  #  #  #  P  #  #  # 
+2  #  B  #  #  #  N  #  # 
+1  P  P  P  P  #  P  P  P 
+0  R  N  B  Q  K  #  #  R 
+   0  1  2  3  4  5  6  7
 
 1
 1

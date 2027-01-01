@@ -108,7 +108,7 @@ void Board::movePiece(Position from, Position to) {
 
 }
 
-string Board::getMoveLogs() {
+string Board::toStringMoveLogs() {
     string result = "";
     for(size_t i = 0; i < movelogs.size(); i++) {
         if(!result.empty()) result += " -> ";
@@ -116,6 +116,10 @@ string Board::getMoveLogs() {
     }
     return result;
 }
+
+// vector<MoveLog> Board::getMoveLogs() {
+//     return movelogs;
+// }
 
 void Board::unmovePiece() {
     if(movelogs.empty()) return;
@@ -165,7 +169,7 @@ bool Board::isAttacked(Color opposite, Position position) {
     vector<array<int, 2>> rook_direction = {
         { 1, 0},{ 0, 1},{-1, 0},{ 0,-1}
     };
-    
+    // cout << "knight\n";
     for(auto [dfile, drank] : knight_direction) {
         Position attack_position = Position(file+dfile, rank+drank);
         if(!isInBoard(attack_position)) continue;
@@ -174,7 +178,7 @@ bool Board::isAttacked(Color opposite, Position position) {
         if(piece == nullptr) continue;
         if(piece->getType() == KNIGHT && piece->getOwner() == opposite) return true;
     }
-    
+    // cout << "bishop\n";
     for(auto [dfile, drank] : bishop_direction) {
         for(int dt = 1; ; dt++) {
             Position attack_position = Position(file + dfile*dt, rank + drank*dt);
@@ -189,7 +193,7 @@ bool Board::isAttacked(Color opposite, Position position) {
             else break;
         }
     }
-    
+    // cout << "rook\n";
     for(auto [dfile, drank] : rook_direction) {
         for(int dt = 1; ; dt++) {
             Position attack_position = Position(file + dfile*dt, rank + drank*dt);
@@ -263,4 +267,66 @@ vector<PossibleMovement> Board::getLegalMoves(Color turn) {
 
 bool Board::isCheckMate(Color turn) {
     return isChecked(turn) && getLegalMoves(turn).empty();
+}
+
+bool Board::isCastlable(Color turn, Side side) {
+    int king_rank = turn == WHITE ? 0 : 7;
+    Piece* king = getPieceByPosition(Position(4, king_rank));
+
+    Piece *rook, *knight, *bishop, *queen;
+    if(side == KING_SIDE) {
+        rook = getPieceByPosition(Position(7,king_rank));
+        knight = getPieceByPosition(Position(6,king_rank));
+        bishop = getPieceByPosition(Position(5,king_rank));
+
+        return (knight == nullptr && // 나이트 없고, 비숍없고, 룩 있고, 킹 있고
+            bishop == nullptr && 
+            rook != nullptr && 
+            king != nullptr &&
+            rook->getCount() == 0 && //룩이랑 킹 움직인적 없고
+            king->getCount() == 0 &&
+            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(6,king_rank)) && // king 공격 안당했고, 그 사이 길 공격 안당하고 있다.
+            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(5,king_rank)) &&
+            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(4, king_rank))
+        );
+    }
+    else {
+        rook = getPieceByPosition(Position(0,king_rank));
+        knight = getPieceByPosition(Position(1,king_rank));
+        bishop = getPieceByPosition(Position(2,king_rank));
+        queen =getPieceByPosition(Position(3,king_rank));
+
+        return (knight == nullptr && // 나이트 없고, 비숍없고, 퀸 없고, 룩 있고, 킹 있고
+            bishop == nullptr && 
+            queen == nullptr && 
+            rook != nullptr && 
+            king != nullptr &&
+            rook->getCount() == 0 && // 룩이랑 킹 움직인적 없고
+            king->getCount() == 0 &&
+            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(1,king_rank)) && // king 공격 안당했고, 그 사이 길 공격 안당하고 있다.
+            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(2,king_rank)) &&
+            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(3,king_rank)) &&
+            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(4,king_rank))
+        );
+    }
+}
+
+void Board::doCastling(Color turn, Side side) {
+    int king_rank = turn == WHITE ? 0 : 7;
+    if(isCastlable(turn, side)) {
+        unique_ptr<Piece> king = movePieceByPosition(Position(4, king_rank));
+        unique_ptr<Piece> rook;
+        if(side == KING_SIDE) {
+            rook = movePieceByPosition(Position(7,king_rank));
+            board[6][king_rank] = move(king);
+            board[5][king_rank] = move(rook);
+        }
+        else {
+            rook = movePieceByPosition(Position(0,king_rank));
+            board[2][king_rank] = move(king);
+            board[3][king_rank] = move(rook);
+        }
+
+        
+    }
 }

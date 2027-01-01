@@ -19,6 +19,10 @@ struct PossibleMovement {
     PossibleMovement(Type type, Position from, Position to) : type(type), from(from), to(to) {};
 };
 
+enum Side {
+    KING_SIDE, QUEEN_SIDE
+};
+
 class Board {
 private:
     array<array<unique_ptr<Piece>,8>, 8> board{};
@@ -29,12 +33,10 @@ private:
 public:
     Board(); // DONE
 
-    // Move대로 board 업데이트
-    // Move 실행
     void movePiece(Position from, Position to);
-
-    // Move 실행 취소용
     void unmovePiece();
+    bool isCastlable(Color turn, Side side);
+    void doCastling(Color turn, Side side);
 
     string boardToStringFen(); // DONE
     string boardToString(); // DONE
@@ -43,7 +45,8 @@ public:
 
     unique_ptr<Piece> movePieceByPosition(Position position); // DONE
 
-    string getMoveLogs();
+    string toStringMoveLogs();
+    // vector<MoveLog> getMoveLogs();
 
     vector<PossibleMovement> getLegalMoves(Color turn);
 

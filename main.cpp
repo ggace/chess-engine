@@ -36,40 +36,37 @@ int main() {
 
     board.movePiece(Position(4,1), Position(4,3));
     board.movePiece(Position(4,6), Position(4,4));
-    board.movePiece(Position(5,0), Position(2,3));
+    board.movePiece(Position(6,0), Position(5,2));
     board.movePiece(Position(1,7), Position(2,5));
-    board.movePiece(Position(3,0), Position(7,4));
-    board.movePiece(Position(6,7), Position(5,5));
+    board.movePiece(Position(5,0), Position(1,4));
+    board.movePiece(Position(0,6), Position(0,5));
+    board.movePiece(Position(1,4), Position(0,3));
+    board.movePiece(Position(1,6), Position(1,4));
+    board.movePiece(Position(0,3), Position(1,2));
+    board.movePiece(Position(2,7), Position(1,6));
+    board.doCastling(WHITE, KING_SIDE);
+    board.movePiece(Position(3,7), Position(4,6));
+    board.movePiece(Position(1,0), Position(2,2));
+    board.doCastling(BLACK, QUEEN_SIDE);
+    cout << (int)board.isCastlable(BLACK, QUEEN_SIDE) << "\n";
 
-    cout << board.getMoveLogs() <<"\n";
+    // cout << board.toStringMoveLogs() <<"\n";
     cout << board.boardToString() << "\n";
-    cout << to_string(board.isChecked(BLACK)) << "\n";
-    cout << to_string(board.isCheckMate(BLACK)) << "\n";
-    auto legal_moves = board.getLegalMoves(BLACK);
-    for(auto legal_move : legal_moves) {
-        cout << typeToString(legal_move.type) << legal_move.from.toString() << legal_move.to.toString() << " ";
-    }
-    cout << "\n";
+    // cout << to_string(board.isChecked(BLACK)) << "\n";
+    // cout << to_string(board.isCheckMate(BLACK)) << "\n";
+    // auto legal_moves = board.getLegalMoves(BLACK);
+    // for(auto legal_move : legal_moves) {
+    //     cout << typeToString(legal_move.type) << legal_move.from.toString() << legal_move.to.toString() << " ";
+    // }
+    // cout << "\n";
 
-    board.movePiece(Position(7,4), Position(5, 6));
-    cout << board.getMoveLogs() <<"\n";
-    cout << board.boardToString() << "\n";
-    cout << to_string(board.isChecked(BLACK)) << "\n";
-    cout << to_string(board.isCheckMate(BLACK)) << "\n";
-    
-    legal_moves = board.getLegalMoves(BLACK);
-    for(auto legal_move : legal_moves) {
-        cout << typeToString(legal_move.type) << legal_move.from.toString() << legal_move.to.toString() << " ";
-    }
-    cout << "\n";
-
-    for(int i = 0; i < 8; i++) {
-        for(int j = 0; j < 8; j++) {
-            Piece* piece = board.getPieceByPosition(Position(i,j));
-            if(piece == nullptr) continue;
-            cout << "(" << i << "," << j << ") : " << piece->toString() << "\n";
-        }
-    }
+    // for(int i = 0; i < 8; i++) {
+    //     for(int j = 0; j < 8; j++) {
+    //         Piece* piece = board.getPieceByPosition(Position(i,j));
+    //         if(piece == nullptr) continue;
+    //         cout << "(" << i << "," << j << ") : " << piece->toString() << "\n";
+    //     }
+    // }
 
     return 0;
 }
