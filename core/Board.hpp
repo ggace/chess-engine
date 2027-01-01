@@ -15,8 +15,9 @@ struct PossibleMovement {
     Type type;
     Position from;
     Position to;
+    bool isCastle;
 
-    PossibleMovement(Type type, Position from, Position to) : type(type), from(from), to(to) {};
+    PossibleMovement(Type type, Position from, Position to, bool isCastle) : type(type), from(from), to(to), isCastle(isCastle) {};
 };
 
 enum Side {

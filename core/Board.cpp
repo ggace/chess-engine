@@ -145,9 +145,16 @@ vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
 
             vector<Position> cur_piece_legal_moves = piece->getPossibleMovement(board, cur_position);
             for(auto legal_move : cur_piece_legal_moves) {
-                positions.push_back(PossibleMovement(piece->getType(), cur_position, legal_move));
+                positions.push_back(PossibleMovement(piece->getType(), cur_position, legal_move, false));
             }
         }
+    }
+    int king_rank = turn == WHITE ? 0 : 7;
+    if(isCastlable(turn, KING_SIDE)) {
+        positions.push_back(PossibleMovement(KING, Position(4,king_rank), Position(6,king_rank), true));
+    }
+    if(isCastlable(turn, QUEEN_SIDE)) {
+        positions.push_back(PossibleMovement(QUEEN, Position(4,king_rank), Position(2,king_rank), true));
     }
 
     return positions;
