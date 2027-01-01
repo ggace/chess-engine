@@ -207,10 +207,10 @@ vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
         Position lastPawnPosition = movelogs.back().to;
         
         Position leftPosition = Position(lastPawnPosition.getFile()-1, lastPawnPosition.getRank());
-        Piece* leftPiece = getPieceByPosition(leftPosition);
-
         Position rightPosition = Position(lastPawnPosition.getFile()+1, lastPawnPosition.getRank());
-        Piece* rightPiece = getPieceByPosition(rightPosition);
+
+        Piece* leftPiece = isInBoard(leftPosition) ? getPieceByPosition(leftPosition) : nullptr;
+        Piece* rightPiece = isInBoard(rightPosition) ? getPieceByPosition(rightPosition) : nullptr;
 
         int direction = (turn == WHITE ? 1: -1);
         if(isInBoard(leftPosition) && 
@@ -417,7 +417,7 @@ void Board::doCastling(Color turn, Side side) {
 void Board::doEnpassant(Position from, Position to) {
     unique_ptr<Piece> attackPawn = movePieceByPosition(from);
     unique_ptr<Piece> capturePawn = movePieceByPosition(Position(to.getFile(), from.getRank()));
-
+    attackPawn->increaseCount();
     movelogs.push_back(MoveLog(attackPawn.get(), from, to, move(capturePawn), true, false));
 
     board[to.getFile()][to.getRank()] = move(attackPawn);

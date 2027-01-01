@@ -31,22 +31,22 @@ long perft(Board &board, int depth, Color turn) {
 int main() {
     Board board = Board();
 
-    // cout << perft(board, 4, WHITE) << "\n";
+    cout << perft(board, 5, WHITE) << "\n";
     
 
-    board.movePiece(PossibleMovement(PAWN, Position(4,1), Position(4,3), false, false));
-    board.movePiece(PossibleMovement(KNIGHT, Position(1,7), Position(2,5), false, false));
-    board.movePiece(PossibleMovement(PAWN, Position(4,3), Position(4,4), false, false));
-    board.movePiece(PossibleMovement(PAWN, Position(3,6), Position(3,4), false, false));
-    board.movePiece(PossibleMovement(PAWN, Position(4,4), Position(3,5), false, true));
-    board.unmovePiece();
+    // board.movePiece(PossibleMovement(PAWN, Position(4,1), Position(4,3), false, false));
+    // board.movePiece(PossibleMovement(KNIGHT, Position(1,7), Position(2,5), false, false));
+    // board.movePiece(PossibleMovement(PAWN, Position(4,3), Position(4,4), false, false));
+    // board.movePiece(PossibleMovement(PAWN, Position(3,6), Position(3,4), false, false));
+    // board.movePiece(PossibleMovement(PAWN, Position(4,4), Position(3,5), false, true));
+    // board.unmovePiece();
 
     // auto legal_moves = board.getLegalMoves(WHITE);
     // for(auto legal_move : legal_moves) {
     //     cout << typeToString(legal_move.type) << legal_move.from.toString() << legal_move.to.toString() << " ";
     // }
     // cout << "\n";
-    cout << board.boardToString() << "\n";
+    // cout << board.boardToString() << "\n";
     // cout << board.boardToStringFen() << "\n";
     // cout << (int)board.isCastlable(BLACK, QUEEN_SIDE) << "\n";
 
