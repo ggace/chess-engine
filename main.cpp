@@ -20,6 +20,7 @@ long perft(Board &board, int depth, Color turn) {
         if(m.isCastle) {
             board.doCastling(turn, (m.to.getFile() - m.from.getFile()) == 2 ? KING_SIDE: QUEEN_SIDE);
             count += perft(board, depth - 1, turn == WHITE ? BLACK : WHITE);
+            board.unmovePiece();
             continue;
         }
         board.movePiece(m.from, m.to);
