@@ -23,8 +23,6 @@ vector<Position> King::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8> 
         }
     }
     
-    //TODO: Castling
-
     return result;
 }
 

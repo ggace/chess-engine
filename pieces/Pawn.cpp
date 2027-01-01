@@ -36,8 +36,6 @@ vector<Position> Pawn::getPossibleMovement(array<array<unique_ptr<Piece>,8>, 8> 
         }
     }
 
-    // TODO: 앙파상 
-
     return result;
 }
 

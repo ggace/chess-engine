@@ -41,15 +41,16 @@ int main() {
     
 
     board.movePiece(Position(4,1), Position(4,3));
-    board.movePiece(Position(4,6), Position(4,4));
-    board.movePiece(Position(6,0), Position(5,2));
     board.movePiece(Position(1,7), Position(2,5));
-    board.movePiece(Position(5,0), Position(1,4));
-    board.movePiece(Position(0,6), Position(0,5));
-    board.movePiece(Position(1,4), Position(0,3));
-    board.movePiece(Position(1,6), Position(1,4));
-    board.movePiece(Position(0,3), Position(1,2));
-    board.movePiece(Position(2,7), Position(1,6));
+    board.movePiece(Position(4,3), Position(4,4));
+    board.movePiece(Position(3,6), Position(3,4));
+    // board.movePiece(Position(6,0), Position(5,2));
+    // board.movePiece(Position(5,0), Position(1,4));
+    // board.movePiece(Position(0,6), Position(0,5));
+    // board.movePiece(Position(1,4), Position(0,3));
+    // board.movePiece(Position(1,6), Position(1,4));
+    // board.movePiece(Position(0,3), Position(1,2));
+    // board.movePiece(Position(2,7), Position(1,6));
     // board.doCastling(WHITE, KING_SIDE);
     // board.movePiece(Position(3,7), Position(4,6));
     // board.movePiece(Position(1,0), Position(2,2));

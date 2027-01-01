@@ -155,6 +155,7 @@ void Board::unmovePiece() {
 }
 
 vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
+    // 각각마다 가능한 기본 규칙.
     vector<PossibleMovement> positions;
     for(int i = 0; i < 8; i++) {
         for(int j = 0;j < 8; j++) {
@@ -168,12 +169,46 @@ vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
             }
         }
     }
+
+    // castling
     int king_rank = turn == WHITE ? 0 : 7;
     if(isCastlable(turn, KING_SIDE)) {
         positions.push_back(PossibleMovement(KING, Position(4,king_rank), Position(6,king_rank), true));
     }
     if(isCastlable(turn, QUEEN_SIDE)) {
         positions.push_back(PossibleMovement(KING, Position(4,king_rank), Position(2,king_rank), true));
+    }
+
+    // enpassant
+    if(movelogs.back().piece->getType() == PAWN && 
+        (
+            movelogs.back().to.getRank() - movelogs.back().from.getRank() == 2 ||
+            movelogs.back().to.getRank() - movelogs.back().from.getRank() == -2
+        )
+    ) {
+        Position lastPawnPosition = movelogs.back().to;
+        
+        Position leftPosition = Position(lastPawnPosition.getFile()-1, lastPawnPosition.getRank());
+        Piece* leftPiece = getPieceByPosition(leftPosition);
+
+        Position rightPosition = Position(lastPawnPosition.getFile()+1, lastPawnPosition.getRank());
+        Piece* rightPiece = getPieceByPosition(rightPosition);
+
+        int direction = (turn == WHITE ? 1: -1);
+        if(isInBoard(leftPosition) && 
+            leftPiece != nullptr &&
+            leftPiece->getType() == PAWN &&  
+            leftPiece->getOwner() != turn
+        ) {
+            positions.push_back(PossibleMovement(PAWN, leftPosition, Position(lastPawnPosition.getFile(), lastPawnPosition.getRank() + direction), false));
+        }
+        if(isInBoard(rightPosition) && 
+            rightPiece != nullptr &&
+            rightPiece->getType() == PAWN &&  
+            rightPiece->getOwner() != turn
+        ) {
+            positions.push_back(PossibleMovement(PAWN, rightPosition, Position(lastPawnPosition.getFile(), lastPawnPosition.getRank() + direction), false));
+        }
     }
 
     return positions;
