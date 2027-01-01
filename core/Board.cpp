@@ -173,7 +173,7 @@ vector<PossibleMovement> Board::getPossibleMoves(Color turn) {
         positions.push_back(PossibleMovement(KING, Position(4,king_rank), Position(6,king_rank), true));
     }
     if(isCastlable(turn, QUEEN_SIDE)) {
-        positions.push_back(PossibleMovement(QUEEN, Position(4,king_rank), Position(2,king_rank), true));
+        positions.push_back(PossibleMovement(KING, Position(4,king_rank), Position(2,king_rank), true));
     }
 
     return positions;
