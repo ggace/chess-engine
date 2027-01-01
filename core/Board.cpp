@@ -129,6 +129,7 @@ void Board::unmovePiece() {
     unique_ptr<Piece> piece   = movePieceByPosition(to);
 
     if(movelogs.back().isCastling) {
+        piece.get()->decreaseCount();
         board[from.getFile()][from.getRank()] = move(piece);
         if(to.getFile() - from.getFile() == 2) {
             unique_ptr<Piece> rook = movePieceByPosition(Position(5,from.getRank()));
@@ -138,7 +139,7 @@ void Board::unmovePiece() {
             unique_ptr<Piece> rook = movePieceByPosition(Position(3,from.getRank()));
             board[0][from.getRank()] = move(rook);
         }
-        piece.get()->decreaseCount();
+        
         movelogs.pop_back();
         return;
     }
