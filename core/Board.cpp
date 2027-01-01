@@ -138,7 +138,7 @@ void Board::unmovePiece() {
             unique_ptr<Piece> rook = movePieceByPosition(Position(3,from.getRank()));
             board[0][from.getRank()] = move(rook);
         }
-
+        piece.get()->decreaseCount();
         movelogs.pop_back();
         return;
     }
@@ -341,6 +341,7 @@ void Board::doCastling(Color turn, Side side) {
     if(isCastlable(turn, side)) {
         unique_ptr<Piece> king = movePieceByPosition(Position(4, king_rank));
         unique_ptr<Piece> rook;
+        king.get()->increaseCount();
         if(side == KING_SIDE) {
             rook = movePieceByPosition(Position(7,king_rank));
             movelogs.push_back(MoveLog(king.get(), Position(4,king_rank), Position(6,king_rank), nullptr, false, false));
