@@ -329,8 +329,7 @@ bool Board::isCastlable(Color turn, Side side) {
             king != nullptr &&
             rook->getCount() == 0 && // 룩이랑 킹 움직인적 없고
             king->getCount() == 0 &&
-            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(1,king_rank)) && // king 공격 안당했고, 그 사이 길 공격 안당하고 있다.
-            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(2,king_rank)) &&
+            !isAttacked(turn == WHITE ? BLACK : WHITE, Position(2,king_rank)) && // king 공격 안당했고, 그 사이 길 공격 안당하고 있다.
             !isAttacked(turn == WHITE ? BLACK : WHITE, Position(3,king_rank)) &&
             !isAttacked(turn == WHITE ? BLACK : WHITE, Position(4,king_rank))
         );
