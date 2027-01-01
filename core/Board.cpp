@@ -138,6 +138,8 @@ void Board::unmovePiece() {
             unique_ptr<Piece> rook = movePieceByPosition(Position(3,from.getRank()));
             board[0][from.getRank()] = move(rook);
         }
+
+        movelogs.pop_back();
         return;
     }
 
@@ -271,7 +273,8 @@ bool Board::isChecked(Color turn) {
 }
 
 bool Board::isMoveAndChecked(Color turn, PossibleMovement possible_move) {
-    movePiece(possible_move.from, possible_move.to);
+    if(possible_move.isCastle) doCastling(turn, (possible_move.to.getFile() - possible_move.from.getFile()) == 2 ? KING_SIDE: QUEEN_SIDE);
+    else movePiece(possible_move.from, possible_move.to);
     bool result = isChecked(turn);
     unmovePiece();
     return result;
